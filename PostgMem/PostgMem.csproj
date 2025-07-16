@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+        <ContainerRepository>postgmem</ContainerRepository>
+        <ContainerTitle>postgmem</ContainerTitle>
+        <ContainerImageTags>$(VersionPrefix);latest</ContainerImageTags>
+        <ContainerRuntimeIdentifiers>linux-x64;linux-arm64;linux-arm;</ContainerRuntimeIdentifiers>
+        <RuntimeIdentifiers>osx-x64;osx-arm64;linux-x64;linux-arm64;linux-arm;win-x64;</RuntimeIdentifiers>
+        <!-- Remove parallel builds, to avoid race conditions -->
+        <ContainerPublishInParallel>false</ContainerPublishInParallel>
+        <InternalsVisibleTo>PostgMem.IntegrationTests</InternalsVisibleTo>
+        <AssemblyName>PostgMem</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+        <PackageReference Include="Configuration.Extensions.EnvironmentFile" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
+        <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" />
+        <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" />
+        <PackageReference Include="Microsoft.Extensions.Http" />
+        <PackageReference Include="ModelContextProtocol" />
+        <PackageReference Include="ModelContextProtocol.AspNetCore" />
+        <PackageReference Include="Npgsql" />
+        <PackageReference Include="pgvector" />
+        <PackageReference Include="Registrator.Net" />
+        <PackageReference Include="Serilog.Extensions.Logging.File" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="migrations\**\*.sql">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>
