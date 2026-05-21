@@ -22,7 +22,7 @@
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.6.0" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.2" />
-    <PackageVersion Include="Akka.Hosting.TestKit" Version="1.5.45" />
+    <PackageVersion Include="Akka.Hosting.TestKit" Version="1.5.68" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.7" />
   </ItemGroup>
 </Project>
